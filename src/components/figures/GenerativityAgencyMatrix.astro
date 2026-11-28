@@ -1,0 +1,19 @@
+---
+import FigureFrame from './FigureFrame.astro';
+const quadrants = [
+  { name: 'Analytic decision support', position: 'Generates little, acts little', role: 'Predicts, classifies, or recommends. People decide and act.' },
+  { name: 'Generative assistant', position: 'Generates much, acts little', role: 'Drafts texts, summaries, or scripts. People edit, approve, and act on them.' },
+  { name: 'Autonomous executor', position: 'Generates little, acts much', role: 'Schedules, routes, or enforces rules within set limits, without producing much content.' },
+  { name: 'Service agent', position: 'Generates much, acts much', role: 'Produces content and acts on it, for example by updating records and starting workflows.' },
+];
+---
+<FigureFrame id="generativity-agency-matrix" title="How much AI generates, and how much it acts" intro="Two separate questions place an AI system in one of four types.">
+  <div class="service-complements">
+    <dl>{quadrants.map(quadrant => <div>
+      <dt>{quadrant.name}</dt>
+      <dd><span class="matrix-position">{quadrant.position}</span><br />{quadrant.role}</dd>
+    </div>)}</dl>
+  </div>
+  <p class="figure-reading">The more a system acts on its own, the more delegation matters: approval, oversight, and the ability to override.</p>
+  <Fragment slot="caption">Adapted from Figure 1 of <a href="https://aisel.aisnet.org/sprouts_proceedings_sigsvc_2025/10">Heinz et al. (2026)</a>, with descriptions condensed. The types mark the dominant mechanism; real systems can span two types or move between them.</Fragment>
+</FigureFrame>

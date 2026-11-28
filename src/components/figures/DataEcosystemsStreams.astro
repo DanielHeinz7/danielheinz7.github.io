@@ -1,0 +1,21 @@
+---
+import FigureFrame from './FigureFrame.astro';
+const streams = [
+  { name: 'Innovating', focus: 'Creating value from data in new offerings', themes: ['Products and services become smart and connected.', 'More connectivity brings larger networks of providers around one service.', 'Digital platforms reduce complexity through modules and standards.', 'Business models must leave every partner better off.'] },
+  { name: 'Engineering', focus: 'Using technology and information well', themes: ['Data has to flow between organizations without friction.', 'Distributed ledgers can build trust and record data that cannot be changed.', 'Connected devices combined with analytics and AI open new uses.'] },
+  { name: 'Collaborating', focus: 'Bringing many actors into the ecosystem', themes: ['Ecosystems differ in who may join and how open they are.', 'Involving users can improve the offering.', 'Recurring roles appear across ecosystems.', 'Coordinating independent actors requires governance rules.'] },
+];
+---
+<FigureFrame id="data-ecosystems-streams" title="Three streams of research on data ecosystems" intro="Each stream looks at the same networks from a different angle.">
+  <div class="coaching-bands">
+    {streams.map(stream => <section class="coaching-band">
+      <h3>{stream.name}</h3>
+      <div>
+        <p><strong>{stream.focus}</strong></p>
+        <ul class="selection-options stream-themes">{stream.themes.map(theme => <li>{theme}</li>)}</ul>
+      </div>
+    </section>)}
+  </div>
+  <p class="figure-reading">The streams overlap. The review places its open questions where two of them meet.</p>
+  <Fragment slot="caption">Adapted from Figure 2 of <a href="https://aisel.aisnet.org/pacis2022/46">Heinz et al. (2022)</a>, with theme labels shortened and rephrased. The streams organize published research up to April 2021; they are not stages or a ranking.</Fragment>
+</FigureFrame>

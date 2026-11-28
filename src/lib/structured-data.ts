@@ -13,7 +13,7 @@ type Paper = {
   url: string;
 };
 
-const conferences = new Set(['WI', 'ICIS', 'ECIS', 'DESRIST']);
+const conferences = new Set(['WI', 'ICIS', 'ECIS', 'DESRIST', 'PACIS', 'SIG SVC Workshop']);
 
 export function personId(origin: URL) {
   return new URL('/#person', origin).href;

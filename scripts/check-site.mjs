@@ -64,9 +64,9 @@ if (!analyticsJson) {
 // Research visions preserve every existing paper and its deep link.
 const researchHtml = cache.get(path.join(root, 'research/index.html')) || '';
 const visions = [
-  ['agentic-enterprise', ['renewal', 'smart-services', 'pilot-production']],
+  ['agentic-enterprise', ['renewal', 'smart-services', 'pilot-production', 'agentic-service']],
   ['ai-native-venturing', ['entrepreneurship', 'startup-agency']],
-  ['agentic-ecosystems', ['circular-industry', 'circular-value', 'enterprise-ai', 'data-ecosystems', 'data-selection']],
+  ['agentic-ecosystems', ['circular-industry', 'enterprise-ai', 'data-ecosystems', 'data-selection']],
 ];
 const researchNav = researchHtml.match(/<nav class="research-contents"[^>]*>([\s\S]*?)<\/nav>/)?.[1] || '';
 const visionLinks = [...researchNav.matchAll(/href="#([^"]+)"/g)].map(match => match[1]);
@@ -79,8 +79,15 @@ for (const [vision, ids] of visions) {
   if (JSON.stringify(actual) !== JSON.stringify(ids)) errors.push(`Research: wrong paper grouping for ${vision}`);
   if (!group.includes(`<h2 id="${vision}-title">`) || !group.includes('class="vision-question"')) errors.push(`Research: missing vision heading or guiding question for ${vision}`);
 }
-if ((researchHtml.match(/class="research-stream"/g) || []).length !== 10) errors.push('Research: expected exactly ten papers');
-for (const paper of papers) {
+if ((researchHtml.match(/class="research-stream"/g) || []).length !== 10) errors.push('Research: expected exactly ten paper cards');
+const listed = new Set(['car-data', 'circular-value', 'data-ecosystems-review']);
+for (const paper of papers.filter(paper => listed.has(paper.id))) {
+  const item = researchHtml.match(new RegExp(`<li id="${paper.id}"[^>]*>([\\s\\S]*?)</li>`))?.[1] || '';
+  for (const text of [paper.question, paper.authors, paper.venue, `href="/research/${paper.slug}/"`]) {
+    if (!item.includes(text.startsWith('href') ? text : escapeHtml(text))) errors.push(`Research: missing list entry content: ${paper.id}`);
+  }
+}
+for (const paper of papers.filter(paper => !listed.has(paper.id))) {
   const article = researchHtml.match(new RegExp(`<article class="research-stream" id="${paper.id}"[^>]*>([\\s\\S]*?)</article>`))?.[1] || '';
   if ((researchHtml.match(new RegExp(`id="${paper.id}"`, 'g')) || []).length !== 1) errors.push(`Research: paper anchor must occur exactly once: ${paper.id}`);
   for (const text of [paper.question, paper.idea, paper.title, paper.authors, paper.venue]) {
@@ -164,12 +171,12 @@ for (const id of ['circular-value', 'startup-agency']) {
   const expectedWidths = id === 'startup-agency' ? '[160,320,640]' : '[160,320,640,960]';
   if (JSON.stringify(image?.sources.map(source => source.width)) !== expectedWidths) errors.push(`${id}: missing responsive image widths`);
   if (!paper.image_source?.label || !paper.image_source?.credit || !assetSources.includes(paper.title)) errors.push(`${id}: missing version and source credit`);
-  for (const route of ['research/index.html', `research/${paper.slug}/index.html`]) {
+  for (const route of [...(listed.has(id) ? [] : ['research/index.html']), `research/${paper.slug}/index.html`]) {
     const html = cache.get(path.join(root, route)) || '';
     if (!html.includes(`${id}-first-page-640.webp`) || !html.includes(escapeHtml(paper.image_source?.label || 'MISSING'))) errors.push(`${route}: missing paper preview or version label`);
   }
 }
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
 console.log('Compact overviews: methods removed only from requested routes; onward links and HTML CV retained; Teaching before Tools; Linda before Jonas; no PDF-CV anchors; both credited responsive paper previews passed.');
-console.log('Research: ten unchanged papers, three vision groups, stable anchors and links; VentureTool naming; Pandora source/date and confirmed roles; five CV project roles passed.');
+console.log('Research: thirteen papers (ten cards, three listed), three vision groups, stable anchors and links; VentureTool naming; Pandora source/date and confirmed roles; five CV project roles passed.');
 console.log(`Checked ${pages.length} pages: local links, responsive images, downloads, metadata, sitemap coverage, and private-path exclusions passed.`);

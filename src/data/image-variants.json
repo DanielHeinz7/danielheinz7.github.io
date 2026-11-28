@@ -65,6 +65,24 @@
       }
     ]
   },
+  "car-data-first-page.png": {
+    "width": 753,
+    "height": 1000,
+    "sources": [
+      {
+        "src": "/images/responsive/car-data-first-page-160.webp",
+        "width": 160
+      },
+      {
+        "src": "/images/responsive/car-data-first-page-320.webp",
+        "width": 320
+      },
+      {
+        "src": "/images/responsive/car-data-first-page-640.webp",
+        "width": 640
+      }
+    ]
+  },
   "circular-value-first-page.png": {
     "width": 1131,
     "height": 1600,

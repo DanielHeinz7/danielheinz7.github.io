@@ -93,6 +93,8 @@
 .coaching-band > h3 { font-size: 16px; color: var(--mute); }
 .coaching-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .coaching-band:nth-child(2) { background: var(--wash); padding: 24px 16px; margin: 0 -16px; }
+.stream-themes { margin-top: 12px; }
+.matrix-position { color: var(--mute); }
 
 @container (max-width: 540px) {
   .legacy-states { display: block; }

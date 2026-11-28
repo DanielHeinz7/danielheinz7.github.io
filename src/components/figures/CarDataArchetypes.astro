@@ -1,0 +1,31 @@
+---
+import FigureFrame from './FigureFrame.astro';
+const groups = [
+  { name: 'Services for drivers and owners', archetypes: [
+    { name: 'Location-based services', offer: 'Navigation, parking, and charging help built on location, traffic, and map data.', example: 'Navigation systems, parking apps' },
+    { name: 'Fleet management', offer: 'Monitoring and lower running costs for company fleets and mobility providers.', example: 'Fleet software, digital logbooks' },
+    { name: 'Diagnostics and maintenance', offer: 'Remote checks and maintenance before a breakdown.', example: 'Remote diagnostics, predictive maintenance' },
+    { name: 'Driving analytics', offer: 'Analysis of driving behavior for pricing, coaching, and safety.', example: 'Usage-based insurance' },
+  ] },
+  { name: 'Technology inside the car', archetypes: [
+    { name: 'Cyber-physical protection', offer: 'Safety and cybersecurity for passengers and vehicles.', example: 'Driver assistance, security testing' },
+    { name: 'Connected infotainment', offer: 'In-car software platforms on which carmakers and others run apps.', example: 'Infotainment operating systems' },
+  ] },
+  { name: 'Platforms outside the car', archetypes: [
+    { name: 'Data platforms', offer: 'Single access point that lets carmakers sell car data to service providers.', example: 'Car data marketplaces' },
+  ] },
+];
+---
+<FigureFrame id="car-data-archetypes" title="Seven archetypes of car data business models" intro="Some archetypes serve drivers directly. Others provide the technology or data that those services need.">
+  <div class="coaching-bands">
+    {groups.map(group => <section class="coaching-band">
+      <h3>{group.name}</h3>
+      <dl class="ranking-choices">{group.archetypes.map(archetype => <div>
+        <dt>{archetype.name}</dt>
+        <dd>{archetype.offer} <span>Example: {archetype.example}</span></dd>
+      </div>)}</dl>
+    </section>)}
+  </div>
+  <p class="figure-reading">Technology inside the car and platforms outside it make many driver services possible in the first place.</p>
+  <Fragment slot="caption">Adapted from Table 6 and Figure 5 of <a href="https://doi.org/10.1007/s12525-024-00692-5">Sterk et al. (2024)</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Descriptions are condensed. The archetypes are recurring patterns among 154 business models, not a ranking of success.</Fragment>
+</FigureFrame>

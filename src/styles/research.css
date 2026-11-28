@@ -24,6 +24,7 @@
 .paper-citation .authors{margin-top:12px;color:var(--mute)}
 .paper-citation .venue{margin-top:4px;color:var(--mute)}
 .paper-citation .paper-source{margin-top:12px;color:var(--mute)}
+.more-papers{margin-top:40px;padding-top:20px;border-top:1px solid var(--rule)}.more-papers h3{font-size:16px;color:var(--mute)}.more-papers ul{list-style:none;margin:12px 0 0;padding:0}.more-papers li{margin-top:12px}.more-citation{display:block;color:var(--mute);font-size:16px}
 .research-approach{margin-top:48px;padding-top:20px;border-top:2px solid var(--ink)}
 .research-approach h2{font-size:20px;line-height:1.35}
 .research-approach p{margin-top:16px;max-width:55ch}
