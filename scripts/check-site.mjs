@@ -66,7 +66,7 @@ const researchHtml = cache.get(path.join(root, 'research/index.html')) || '';
 const visions = [
   ['agentic-enterprise', ['renewal', 'smart-services', 'pilot-production']],
   ['ai-native-venturing', ['entrepreneurship', 'startup-agency']],
-  ['agentic-ecosystems', ['circular-industry', 'circular-value', 'enterprise-ai', 'data-ecosystems', 'data-selection']],
+  ['agentic-ecosystems', ['circular-industry', 'circular-value', 'enterprise-ai', 'data-ecosystems-review', 'data-ecosystems', 'car-data', 'data-selection']],
 ];
 const researchNav = researchHtml.match(/<nav class="research-contents"[^>]*>([\s\S]*?)<\/nav>/)?.[1] || '';
 const visionLinks = [...researchNav.matchAll(/href="#([^"]+)"/g)].map(match => match[1]);
@@ -79,7 +79,7 @@ for (const [vision, ids] of visions) {
   if (JSON.stringify(actual) !== JSON.stringify(ids)) errors.push(`Research: wrong paper grouping for ${vision}`);
   if (!group.includes(`<h2 id="${vision}-title">`) || !group.includes('class="vision-question"')) errors.push(`Research: missing vision heading or guiding question for ${vision}`);
 }
-if ((researchHtml.match(/class="research-stream"/g) || []).length !== 10) errors.push('Research: expected exactly ten papers');
+if ((researchHtml.match(/class="research-stream"/g) || []).length !== 12) errors.push('Research: expected exactly twelve papers');
 for (const paper of papers) {
   const article = researchHtml.match(new RegExp(`<article class="research-stream" id="${paper.id}"[^>]*>([\\s\\S]*?)</article>`))?.[1] || '';
   if ((researchHtml.match(new RegExp(`id="${paper.id}"`, 'g')) || []).length !== 1) errors.push(`Research: paper anchor must occur exactly once: ${paper.id}`);
@@ -171,5 +171,5 @@ for (const id of ['circular-value', 'startup-agency']) {
 }
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
 console.log('Compact overviews: methods removed only from requested routes; onward links and HTML CV retained; Teaching before Tools; Linda before Jonas; no PDF-CV anchors; both credited responsive paper previews passed.');
-console.log('Research: ten unchanged papers, three vision groups, stable anchors and links; VentureTool naming; Pandora source/date and confirmed roles; five CV project roles passed.');
+console.log('Research: twelve papers, three vision groups, stable anchors and links; VentureTool naming; Pandora source/date and confirmed roles; five CV project roles passed.');
 console.log(`Checked ${pages.length} pages: local links, responsive images, downloads, metadata, sitemap coverage, and private-path exclusions passed.`);

@@ -357,6 +357,59 @@
     }
   },
   {
+    "id": "data-ecosystems-review",
+    "topic": "Data ecosystems",
+    "question": "What do we know about data ecosystems, and what is still open?",
+    "idea": "Research on data ecosystems is spread across several fields. Our review sorts it into three streams and names eight open questions where those streams meet.",
+    "title": "Past, Present and Future of Data Ecosystems Research: A Systematic Literature Review",
+    "authors": "Heinz, Benz, Fassnacht & Satzger",
+    "venue": "PACIS · 2022",
+    "url": "https://aisel.aisnet.org/pacis2022/46",
+    "full_authors": "Daniel Heinz, Carina Benz, Marcel Fassnacht, and Gerhard Satzger",
+    "explainer": {
+      "headline": "Why data needs partners",
+      "intro": "Many data-based offerings need data that other organizations hold. Data ecosystems are the networks firms form to use such data together.",
+      "sections": [
+        {
+          "heading": "Data rarely sits in one place",
+          "body": "A firm that wants to build a service from data often depends on data its customers or partners own. A data ecosystem is a network of independent organizations that produce, provide, or use data and related resources such as software, services, and infrastructure. Unlike a supply chain, no single firm fully controls it."
+        },
+        {
+          "heading": "What the study adds",
+          "body": "Research on the topic comes from information systems, service science, computer science, and production research, and it uses different words for similar things. We reviewed 66 articles and sorted what they say into three streams: innovating, engineering, and collaborating.",
+          "figure": "data-ecosystems-streams"
+        },
+        {
+          "heading": "One service, three questions",
+          "body": "Illustrative example: a machine maker wants to offer predictive maintenance with data from its customers’ factories. Innovating asks what the service offers and how the partners earn from it. Engineering asks how the data reaches the service in a usable format. Collaborating asks who takes part and who sets the rules. The three answers depend on each other.",
+          "kind": "example"
+        },
+        {
+          "heading": "Where the open questions are",
+          "body": [
+            "The review names eight open research questions. They sit where two streams meet rather than inside one of them.",
+            "Collaborating and engineering meet in governance: rules for who may use which data, built into the systems that handle it. Innovating and collaborating meet in value: how to get partners, including smaller firms, to take part, and how to share the revenue fairly. Engineering and innovating meet in technology: how data can cross company boundaries securely without exposing each firm’s know-how."
+          ]
+        }
+      ],
+      "method": [
+        {
+          "heading": "Research approach",
+          "body": "We conducted a systematic literature review. The search combined four elements of the concept: data as the key resource, collaboration beyond one-off data transfer, a setting across organizations, and an ecosystem or platform that connects the actors. We searched 62 peer-reviewed outlets, mainly in information systems, through Web of Science, Scopus, and the AIS eLibrary, for work published by April 2021."
+        },
+        {
+          "heading": "Evidence and analysis",
+          "body": "Two researchers independently rated 196 articles against four inclusion criteria, first by title and abstract and then by full text. Forward and backward searches added further work, for a final sample of 66 articles. We coded each article’s findings, grouped the codes into eleven themes and three research streams, and derived eight research avenues where the streams overlap."
+        },
+        {
+          "heading": "How to use the findings",
+          "body": "The streams are a map of the literature up to April 2021, not a model of how data ecosystems work. The sample depends on the search terms and outlets chosen, and computer science is underrepresented. Coding and grouping involved the authors’ judgment. The open questions were derived from the literature and have not yet been checked with practitioners."
+        }
+      ]
+    },
+    "slug": "data-ecosystems-research"
+  },
+  {
     "id": "data-ecosystems",
     "topic": "Data ecosystems",
     "question": "What makes data sharing work across firms?",
@@ -407,6 +460,62 @@
       ]
     },
     "slug": "data-sharing",
+    "image_source": {
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "label": "Paper preview · CC BY 4.0",
+      "credit": "© The authors 2024"
+    }
+  },
+  {
+    "id": "car-data",
+    "topic": "Data ecosystems",
+    "question": "How do companies earn money with data from connected cars?",
+    "idea": "We classified 154 business models built on connected cars and found seven recurring types, from data marketplaces to fleet management and in-car entertainment.",
+    "title": "Unlocking the Value from Car Data: A Taxonomy and Archetypes of Connected Car Business Models",
+    "authors": "Sterk, Stocker, Heinz & Weinhardt",
+    "venue": "Electronic Markets · 2024",
+    "url": "https://doi.org/10.1007/s12525-024-00692-5",
+    "image": "car-data-first-page.png",
+    "full_authors": "Felix Sterk, Alexander Stocker, Daniel Heinz, and Christof Weinhardt",
+    "explainer": {
+      "headline": "Seven ways to build a business on car data",
+      "intro": "Connected cars send a steady stream of data. Companies use it in different ways, and those ways follow a small number of recurring patterns.",
+      "sections": [
+        {
+          "heading": "Data on wheels",
+          "body": "A connected car can reach the internet and transmit data on its position, use, technical condition, and surroundings. Carmakers, suppliers, insurers, repair shops, and startups all want to build services on that data. Many have struggled to earn money with it, and some startups have closed."
+        },
+        {
+          "heading": "What the study adds",
+          "body": "We built a taxonomy, a structured way to describe and compare business models. It has ten dimensions, such as the value for the driver, the data needed, how a company gets access to that data, and whom it serves. Classifying 154 real business models and grouping similar ones revealed seven archetypes, recurring combinations of these choices.",
+          "figure": "car-data-archetypes"
+        },
+        {
+          "heading": "From a warning light to a workshop slot",
+          "body": "Example from the study: in a pilot project, Bosch and BMW used live vehicle data to tell drivers when a service was due. With the driver’s consent, the relevant data went to the preferred workshop, which replied with an appointment and a quote. The same diagnostic data could also reach a repair service through the carmaker’s cloud, a data marketplace, or a plug-in device.",
+          "kind": "example"
+        },
+        {
+          "heading": "Using the idea",
+          "body": "The taxonomy works as a checklist for a business model. A company can place its own offering along the ten dimensions, compare it with the archetypes, and look for combinations that no one uses yet. Data access deserves early attention: rules such as the EU Data Act and drivers’ privacy concerns shape which data a company can get and on what terms."
+        }
+      ],
+      "method": [
+        {
+          "heading": "Research approach",
+          "body": "We followed an established method for developing taxonomies. A review of 45 research articles and an analysis of 70 companies produced the dimensions and characteristics, organized by value proposition, architecture, network, and finance. Twelve interviews with practitioners and researchers then tested whether the taxonomy was understandable, complete, and useful, and led to revisions."
+        },
+        {
+          "heading": "Evidence and analysis",
+          "body": "We applied the final taxonomy, ten dimensions with 48 characteristics, to 154 business models drawn from company websites, Crunchbase, and industry reports. Three independent raters coded a random tenth of the cases, with substantial agreement. A hierarchical cluster analysis grouped similar business models, and we chose seven clusters as the most interpretable solution. Silhouette widths, a measure of how well cases fit their cluster, ranged from 0.34 to 0.70."
+        },
+        {
+          "heading": "How to use the findings",
+          "body": "The archetypes describe business models that existed when we collected the data. They cannot show future types, for example those that new safety regulation or software-defined vehicles may bring. Coding relied on public information, and revenue models were left out of the clustering because data on them was often missing. The archetypes were checked statistically but not yet discussed with experts, and the study does not show which configuration earns more."
+        }
+      ]
+    },
+    "slug": "car-data",
     "image_source": {
       "url": "https://creativecommons.org/licenses/by/4.0/",
       "label": "Paper preview · CC BY 4.0",
