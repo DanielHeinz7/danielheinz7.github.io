@@ -357,6 +357,56 @@
     }
   },
   {
+    "id": "agentic-service",
+    "topic": "Transforming firms",
+    "question": "What changes when AI writes and when it acts?",
+    "idea": "Generative AI produces drafts and answers; agentic AI starts actions on its own. Our framework helps tell these apart and shows what each one changes in service work.",
+    "title": "Agentic and Generative AI in Service-oriented IS Research: A Positioning Framework",
+    "authors": "Heinz, Li, Lumivalo, Strobel, Hönigsberg & Bartelheimer",
+    "venue": "SIG SVC Workshop · 2026",
+    "url": "https://aisel.aisnet.org/sprouts_proceedings_sigsvc_2025/10",
+    "full_authors": "Daniel Heinz, Mahei Manhai Li, Juuli Lumivalo, Gero Strobel, Sarah Hönigsberg, and Christian Bartelheimer",
+    "explainer": {
+      "headline": "Writing is not the same as acting",
+      "intro": "AI in service work can produce content, take action, or do both. Which of these it does changes who holds initiative and who answers for the result.",
+      "sections": [
+        {
+          "heading": "Two different capabilities",
+          "body": "Generative AI drafts customer replies, summarizes cases, and writes documentation. Agentic AI schedules resources, routes requests, and triggers follow-up steps without waiting for a person. Both are often called AI, but they change service work in different ways."
+        },
+        {
+          "heading": "What the editorial adds",
+          "body": "We wrote this editorial for the ICIS 2025 workshop of the AIS Special Interest Group on Services. It offers two tools. A matrix sorts AI by how much it generates and how much it acts on its own. A checklist of seven elements names what a study or a project should specify, from the service and its beneficiaries to who may decide what and which rules apply.",
+          "figure": "generativity-agency-matrix"
+        },
+        {
+          "heading": "From draft to refund",
+          "body": "Example from the editorial: a customer service system that drafts emails for an employee to review is a generative assistant. Once the same system may update records, issue refunds, and escalate tickets by itself, it becomes a service agent. The software is similar; the questions about approval, oversight, and responsibility are new.",
+          "kind": "example"
+        },
+        {
+          "heading": "Using the idea",
+          "body": "Before deploying AI in a service, place it in the matrix and walk through the seven elements. Pay most attention to delegation: which actions the system may take alone, which need approval, and how people can monitor, override, and correct it. A system often moves between quadrants as it gains access to more tools."
+        }
+      ],
+      "method": [
+        {
+          "heading": "Research approach",
+          "body": "This is a conceptual editorial, not an empirical study. It combines service-dominant logic, which explains value creation through the way actors combine resources, with information systems research on delegation to AI. The authors refined both tools through the papers and discussions at the ICIS 2025 SIG SVC workshop."
+        },
+        {
+          "heading": "Evidence and analysis",
+          "body": "The seven elements are the service and its value for beneficiaries, the actors and their roles, the resources involved, the delegation of decisions and actions, the rules and norms that apply, the service architecture, and the outcomes for each group of beneficiaries. The editorial also groups the nine workshop papers into three themes: making generated content usable, handing initiative to systems, and keeping AI-supported service credible."
+        },
+        {
+          "heading": "How to use the findings",
+          "body": "Both tools are aids for positioning research and design work, not a tested model or a stable classification of AI systems. Real systems often span two quadrants or move between them. The editorial leaves open whether established service concepts need revision when AI produces content and acts on its own."
+        }
+      ]
+    },
+    "slug": "agentic-service"
+  },
+  {
     "id": "data-ecosystems-review",
     "topic": "Data ecosystems",
     "question": "What do we know about data ecosystems, and what is still open?",
